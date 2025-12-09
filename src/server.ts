@@ -12,6 +12,7 @@ const StartServer = async () => {
     await db.connect(uriDB as string)
     app.listen(PORT, () => {
       console.log(`Server Running on Port ${PORT}`)
+      console.log(`http://localhost:${PORT}`)
     })
   } catch (error) {
     console.error('Error starting Server', error)
