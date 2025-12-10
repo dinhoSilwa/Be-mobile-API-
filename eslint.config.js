@@ -14,8 +14,13 @@ export default [
     rules: {
       // Regras de estilo de código
       //'no-console': ['error'],  // Garante que o uso de console resulte em erro
-      'no-unused-vars': 'warn', // Gera um aviso se houver variáveis não utilizadas
-      '@typescript-eslint/no-explicit-any': 'warn'  // Gera um aviso ao usar o tipo `any`
+      '@typescript-eslint/no-explicit-any': 'warn',  // Gera um aviso ao usar o tipo `any`
+      '@typescript-eslint/no-unused-vars': ['warn', { 
+        "argsIgnorePattern": "^_",  // ignora parâmetros que começam com "_"
+        "varsIgnorePattern": "^_",  // ignora variáveis que começam com "_"
+        "caughtErrorsIgnorePattern": "^_" // ignora erros capturados que começam com "_"
+      }],
+      'no-unused-vars': 'off', // desativa a regra padrão do ESLint
     }
   }
 ]
