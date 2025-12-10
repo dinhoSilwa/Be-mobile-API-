@@ -1,6 +1,6 @@
 import { configDotenv } from 'dotenv'
-import { MongoDBConnection } from './utils/mongoDB/db.js'
-import { uriDB } from './utils/mongoDB/client.js'
+import { MongoDBConnection } from './infrastructure/database/mongoDB/db.js'
+import { uriDB } from './infrastructure/database/mongoDB/client.js'
 import { app } from './app.js'
 configDotenv()
 

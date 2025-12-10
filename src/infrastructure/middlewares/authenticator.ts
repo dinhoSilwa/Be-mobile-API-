@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express'
-import { TokenManager } from '../jwtToken/tokenGenerate.js'
+import { TokenManager } from '../../shared/infrastructure/middlewares/tokenGenerate.js'
 import type { userToken } from '../../types/types.js'
 
 export const authenticateToken = (

@@ -7,7 +7,7 @@ export class TokenManager {
   private static instance: TokenManager
   private secretKey: string
 
-  private constructor() {
+  constructor() {
     this.secretKey = process.env.JWT_SECRET_KEY || ''
     if (!this.secretKey) {
       throw new Error('JWT_SECRET_KEY não definido no ambiente.')
@@ -51,7 +51,7 @@ export class TokenManager {
       return jwt.verify(token, this.secretKey) as JwtPayload
     } catch (error) {
       if (error instanceof jwt.TokenExpiredError) {
-        throw new Error(`Falha na altenticação ${(error.name)}`)
+        throw new Error(`Falha na altenticação ${error.name}`)
       }
 
       return null

@@ -1,15 +1,17 @@
-import type { NextFunction, Request, Response } from 'express'
-import { NOTFOUND, UNAUTHORIZED, type CustomApiError } from './application-erros'
+import type { Request, Response } from 'express'
+import {
+  NOTFOUND,
+  UNAUTHORIZED,
+  type CustomApiError,
+} from './application-erros'
 
 export const ErrorHandler = (
   error: Error & CustomApiError,
   req: Request,
   res: Response,
-  next: NextFunction,
 ) => {
   const message = error.message || ''
   const statusCode = error.statusCode || 500
-  const success = error.statusCode >= 400
   const responseOptions = {
     success: !(statusCode >= 400),
     error: {
@@ -22,7 +24,7 @@ export const ErrorHandler = (
     return res.status(statusCode).json(responseOptions)
   }
 
-  if(error instanceof UNAUTHORIZED){
+  if (error instanceof UNAUTHORIZED) {
     return res.status(statusCode).json(responseOptions)
   }
 
